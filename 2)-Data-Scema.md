@@ -25,12 +25,16 @@ table Users {
   username varcharacter [not null, unique]
   email varcharacter [not null, unique]
   hashedPassword varcharacter [not null]
+  createdAt timestamp
+  updatedAt timestamp
 }
 
 table Albums {
   id serial [pk]
   userId integer [not null, unique]
   title varcharacter [not null]
+  createdAt timestamp
+  updatedAt timestamp
 }
 
 table Images {
@@ -39,6 +43,8 @@ table Images {
   albumId integer [not null, unique]
   imageUrl varcharacter [not null]
   content text [not null]
+  createdAt timestamp
+  updatedAt timestamp
 }
 
 table Comments {
@@ -46,20 +52,16 @@ table Comments {
   userId integer [not null, unique]
   imageId integer [not null, unique]
   comment text [not null]
+  createdAt timestamp
+  updatedAt timestamp
 }
 
-Ref: "Users"."id" < "Albums"."userId"
+
 Ref: "Albums"."userId" < "Users"."id"
 
-Ref: "Users"."id" < "Images"."userId"
 Ref: "Images"."userId" < "Users"."id"
-
-Ref: "Albums"."id" < "Images"."albumId"
 Ref: "Images"."albumId" < "Albums"."id"
 
-Ref: "Users"."id" < "Comments"."userId"
 Ref: "Comments"."userId" < "Users"."id"
-
-Ref: "Images"."id" < "Comments"."imageId"
 Ref: "Comments"."imageId" < "Images"."id"
 ```
