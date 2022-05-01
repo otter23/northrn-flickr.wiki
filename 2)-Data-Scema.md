@@ -1,5 +1,5 @@
 
-<img alt="flickr Database Schema" src="https://dbdiagram.io/embed/626f18607f945876b69bb29d">
+<img width="1024" height="576" alt="northrn flickr Database Schema" src="https://github.com/jdrichardsappacad/mod-5-extra-resources/blob/main/assets/dbschemas/flickr.jpg?raw=true">
 
 ```
 npx sequelize model:generate --name User --attributes username:string,email:string,hashedPassword:string
