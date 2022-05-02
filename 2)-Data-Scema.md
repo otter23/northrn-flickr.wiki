@@ -4,7 +4,7 @@
 ```
 npx sequelize model:generate --name User --attributes username:string,email:string,hashedPassword:string
 npx sequelize model:generate --name Album --attributes userId:integer,title:string
-npx sequelize model:generate --name Images --attributes userId:integer,title:string,description:string,imageUrl:string
+npx sequelize model:generate --name Image --attributes userId:integer,title:string,description:string,imageUrl:string
 npx sequelize model:generate --name Comment --attributes userId:integer,albumId:integer,comment:text
 
 npx dotenv sequelize db:migrate
