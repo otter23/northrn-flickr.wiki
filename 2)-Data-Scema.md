@@ -4,7 +4,7 @@
 ```
 npx sequelize model:generate --name User --attributes username:string,email:string,hashedPassword:string
 npx sequelize model:generate --name Album --attributes userId:integer,title:string
-npx sequelize model:generate --name Images --attributes userId:integer,albumId:integer,imgageUrl:string,content:text
+npx sequelize model:generate --name Images --attributes userId:integer,title:string,description:string,imgageUrl:string
 npx sequelize model:generate --name Comment --attributes userId:integer,albumId:integer,comment:text
 
 npx dotenv sequelize db:migrate
@@ -29,6 +29,18 @@ table Users {
   updatedAt timestamp
 }
 
+table Images {
+  id serial [pk]
+  userId integer [not null, unique]
+  title varcharacter [not null]
+  description text [not null]
+  imageUrl varcharacter [not null]
+  createdAt timestamp
+  updatedAt timestamp
+}
+
+Ref: "Images"."userId" < "Users"."id"
+
 table Albums {
   id serial [pk]
   userId integer [not null, unique]
@@ -37,15 +49,16 @@ table Albums {
   updatedAt timestamp
 }
 
-table Images {
+Ref: "Albums"."userId" < "Users"."id"
+
+table JoinImagesAlbums {
   id serial [pk]
-  userId integer [not null, unique]
-  albumId integer [not null, unique]
-  imageUrl varcharacter [not null]
-  content text [not null]
-  createdAt timestamp
-  updatedAt timestamp
+  imageId integer
+  albumId integer
 }
+
+Ref: "Albums"."id" < "JoinImagesAlbums"."albumId"
+Ref: "Images"."id" < "JoinImagesAlbums"."imageId"
 
 table Comments {
   id serial [pk]
@@ -55,12 +68,6 @@ table Comments {
   createdAt timestamp
   updatedAt timestamp
 }
-
-
-Ref: "Albums"."userId" < "Users"."id"
-
-Ref: "Images"."userId" < "Users"."id"
-Ref: "Images"."albumId" < "Albums"."id"
 
 Ref: "Comments"."userId" < "Users"."id"
 Ref: "Comments"."imageId" < "Images"."id"
