@@ -22,10 +22,10 @@ db.io generator:
 ```
 table Users {
   id serial [pk]
-  username varcharacter [not null, unique]
-  email varcharacter [not null, unique]
-  hashedPassword varcharacter [not null]
-  createdAt timestamp
+  username varcharacter [30, not null, unique]
+  email varcharacter [256, not null, unique]
+  hashedPassword varcharacter [binary, not null]
+  createdAt timestamp[default: now]
   updatedAt timestamp
 }
 
@@ -33,8 +33,8 @@ table Images {
   id serial [pk]
   userId integer [not null, unique]
   title varcharacter [not null]
-  description text [not null]
-  imageUrl varcharacter [not null]
+  description text
+  imageUrl varcharacter [255, not null]
   createdAt timestamp
   updatedAt timestamp
 }
@@ -44,7 +44,8 @@ Ref: "Images"."userId" < "Users"."id"
 table Albums {
   id serial [pk]
   userId integer [not null, unique]
-  title varcharacter [not null]
+  title varcharacter [255, not null]
+  description text
   createdAt timestamp
   updatedAt timestamp
 }
