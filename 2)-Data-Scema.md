@@ -5,14 +5,16 @@
 npx sequelize model:generate --name User --attributes username:string,email:string,hashedPassword:string
 npx sequelize model:generate --name Album --attributes userId:integer,title:string
 npx sequelize model:generate --name Image --attributes userId:integer,title:string,description:string,imageUrl:string
-npx sequelize model:generate --name Comment --attributes userId:integer,albumId:integer,comment:text
+npx sequelize model:generate --name Comment --attributes userId:integer,imageId:integer,comment:text
+npx sequelize model:generate --name JoinImageAlbum --attributes imageId:integer,albumId:integer
 
 npx dotenv sequelize db:migrate
 
 npx sequelize seed:generate --name user-data &&
 npx sequelize seed:generate --name album-data &&
 npx sequelize seed:generate --name image-data &&
-npx sequelize seed:generate --name comment-data
+npx sequelize seed:generate --name comment-data &&
+npx sequelize seed:generate --name imageAlbum-data
 
 npx dotenv sequelize db:seed:all
 ```
@@ -31,31 +33,31 @@ table Users {
 
 table Images {
   id serial [pk]
-  userId integer [not null, unique]
+  userId integer [not null]
   title varcharacter [not null]
   description text
   imageUrl varcharacter [255, not null]
-  createdAt timestamp
-  updatedAt timestamp
+  createdAt timestamp [not null]
+  updatedAt timestamp [not null]
 }
 
 Ref: "Images"."userId" < "Users"."id"
 
 table Albums {
   id serial [pk]
-  userId integer [not null, unique]
+  userId integer [not null]
   title varcharacter [255, not null]
   description text
-  createdAt timestamp
-  updatedAt timestamp
+  createdAt timestamp [not null]
+  updatedAt timestamp [not null]
 }
 
 Ref: "Albums"."userId" < "Users"."id"
 
 table JoinImagesAlbums {
   id serial [pk]
-  imageId integer
-  albumId integer
+  imageId integer [not null]
+  albumId integer [not null]
 }
 
 Ref: "Albums"."id" < "JoinImagesAlbums"."albumId"
@@ -63,11 +65,11 @@ Ref: "Images"."id" < "JoinImagesAlbums"."imageId"
 
 table Comments {
   id serial [pk]
-  userId integer [not null, unique]
-  imageId integer [not null, unique]
+  userId integer [not null]
+  imageId integer [not null]
   comment text [not null]
-  createdAt timestamp
-  updatedAt timestamp
+  createdAt timestamp [not null]
+  updatedAt timestamp [not null]
 }
 
 Ref: "Comments"."userId" < "Users"."id"
