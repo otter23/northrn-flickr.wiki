@@ -34,7 +34,7 @@ table Users {
 table Images {
   id serial [pk]
   userId integer [not null]
-  title varcharacter [100, not null]
+  title varcharacter [255, not null]
   description text
   imageUrl varcharacter [255, not null]
   createdAt timestamp [not null]
